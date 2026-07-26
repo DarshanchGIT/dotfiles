@@ -18,6 +18,9 @@ sudo apt install -y \
     curl \
     wget \
     unzip \
+    gpg \
+    gh \
+    tree \
     zsh \
     fzf \
     zoxide \
@@ -63,6 +66,11 @@ if [ -s "$NVM_DIR/nvm.sh" ]; then
     . "$NVM_DIR/nvm.sh"
 fi
 
+if ! command -v nvm >/dev/null 2>&1; then
+    echo "❌ Failed to load NVM"
+    exit 1
+fi
+
 echo
 echo "Installing Node.js..."
 
@@ -93,7 +101,6 @@ mkdir -p ~/.config
 
 cp -r .config/* ~/.config/
 cp .zshrc ~/
-cp .gitconfig ~/
 
 echo
 echo "Setting Zsh as default shell..."
@@ -108,7 +115,10 @@ echo
 echo "Restart your terminal (or log out and back in)."
 echo
 echo "Verify:"
+echo "  zsh --version"
 echo "  node -v"
+echo "  npm -v"
 echo "  pnpm -v"
 echo "  ng version"
+echo "  oh-my-posh version"
 echo
