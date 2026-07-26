@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Zsh
+.zcompdump*
+.zsh_history
+
+# Bash
+.bash_history
+
+# Vim
+*.swp
+
+# Node
+node_modules/
+
+# Logs
+*.log

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "#89B4FA",
+          "properties": {
+            "style": "folder"
+          },
+          "template": "󰉋 {{ .Path }}"
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#A6E3A1",
+          "properties": {
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          },
+          "template": "{{ if .HEAD }}   {{ .HEAD }}{{ if .Working.Changed }} ●{{ .Working.String }}{{ end }}{{ if .Staging.Changed }} ✚{{ .Staging.String }}{{ end }}{{ if gt .Ahead 0 }} ↑{{ .Ahead }}{{ end }}{{ if gt .Behind 0 }} ↓{{ .Behind }}{{ end }}{{ if and (not .Working.Changed) (not .Staging.Changed) }} ✓{{ end }}{{ end }}"
+        },
+        {
+          "type": "node",
+          "style": "plain",
+          "foreground": "#94E2D5",
+          "properties": {
+            "fetch_package_manager": true
+          },
+          "template": "{{ if .Full }}   v{{ .Major }}{{ end }}{{ if .PackageManagerIcon }}  {{ .PackageManagerIcon }}{{ end }}"
+        },
+        {
+          "type": "aws",
+          "style": "plain",
+          "foreground": "#F9E2AF",
+          "template": "  ☁ {{ .Profile }}"
+        },
+        {
+          "type": "docker",
+          "style": "plain",
+          "foreground": "#89DCEB",
+          "template": "  🐳"
+        },
+        {
+          "type": "kubectl",
+          "style": "plain",
+          "foreground": "#CBA6F7",
+          "template": "  ☸ {{ .Context }}"
+        },
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "#FAB387",
+          "properties": {
+            "threshold": 500
+          },
+          "template": "  󱎫 {{ .FormattedMs }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#F38BA8{{ end }}",
+            "{{ if eq .Code 0 }}#89DCEB{{ end }}"
+          ],
+          "properties": {
+            "always_enabled": true
+          },
+          "template": "{{ if gt .Code 0 }}✘{{ else }}❯{{ end }} "
+        }
+      ]
+    }
+  ]
+}
